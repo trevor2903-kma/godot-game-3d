@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddbtpc6858xr7"]
+
+[ext_resource type="Script" uid="uid://vw6yp4d7r6k" path="res://mob/mob.gd" id="1_6jlfs"]
+[ext_resource type="PackedScene" uid="uid://bq6yv7he2kw0q" path="res://mob/bat/bat_model.tscn" id="1_7b8ug"]
+[ext_resource type="AudioStream" uid="uid://d2u47qusr2jel" path="res://mob/mob_take_damage.wav" id="3_mixeo"]
+[ext_resource type="AudioStream" uid="uid://5wve6r8h7xvn" path="res://mob/mob_ko.wav" id="4_jkfaf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mixeo"]
+radius = 0.402896
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6jlfs"]
+radius = 0.387095
+
+[node name="Mob" type="RigidBody3D"]
+collision_layer = 3
+gravity_scale = 0.0
+script = ExtResource("1_6jlfs")
+
+[node name="AttackArea" type="Area3D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea"]
+shape = SubResource("SphereShape3D_mixeo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_6jlfs")
+
+[node name="bat_model" parent="." instance=ExtResource("1_7b8ug")]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="Hurtsound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_mixeo")
+
+[node name="KOsound" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_jkfaf")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
